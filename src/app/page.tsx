@@ -9,14 +9,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Relational Cache Invalidation",
     description:
-      "Declarative · Typed · Cascade — keep Redis consistent across related data.",
+      "Declarative · Typed · Cascade - keep Redis consistent across related data.",
     images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "Relational Cache Invalidation",
     description:
-      "Declarative · Typed · Cascade — keep Redis consistent across related data.",
+      "Declarative · Typed · Cascade - keep Redis consistent across related data.",
     images: ["/opengraph-image"],
   },
 };
@@ -41,7 +41,7 @@ export default function Home() {
             </p>
             <p>
               <span className="font-medium text-neutral-700 dark:text-neutral-300">UNLINK vs. DEL.</span>{" "}
-              UNLINK is non-blocking — it removes the key from the keyspace immediately but frees memory
+              UNLINK is non-blocking - it removes the key from the keyspace immediately but frees memory
               asynchronously. DEL blocks while freeing memory, which matters under load.
             </p>
             <p>

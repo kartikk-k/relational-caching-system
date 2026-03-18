@@ -22,7 +22,7 @@ export default async function BlogContent() {
         </h1>
         <p className="text-sm leading-7 text-neutral-500 dark:text-neutral-400">
           When you delete a cache entry, what happens to everything that depends on it?
-          This is the pattern we use to keep Redis consistent across related data —
+          This is the pattern we use to keep Redis consistent across related data -
           a declarative relation map, typed cache manager, and automatic cascade invalidation.
         </p>
       </header>
@@ -31,7 +31,7 @@ export default async function BlogContent() {
       <div className="mb-12 rounded-[10px] overflow-hidden border border-neutral-200 dark:border-neutral-800">
         <Image
           src="/og.png"
-          alt="Relational Cache Invalidation — relation map preview"
+          alt="Relational Cache Invalidation - relation map preview"
           width={1200}
           height={630}
           className="w-full h-auto"
@@ -49,7 +49,7 @@ export default async function BlogContent() {
         <p className="text-sm leading-7 text-neutral-500 dark:text-neutral-400 mb-4">
           Most caching is straightforward: store a value, return it next time, expire after N seconds.
           The problem arises when data is relational. <Code>orgMembers:org1</Code> and <Code>userOrg:user1</Code> describe
-          the same membership from different angles — if you add a member and only delete one key, the other
+          the same membership from different angles - if you add a member and only delete one key, the other
           silently returns stale data. No errors. Just wrong answers.
         </p>
         <CodeBlock lang="typescript">{`// ❌ Naive: only deletes one cache key
@@ -67,9 +67,9 @@ await redis.del("orgMembers:org1")
         <p className="text-sm leading-7 text-neutral-500 dark:text-neutral-400 mb-4">
           The fix is to declare which cache keys are related to each other in a single config file.
           When any key is invalidated, the system automatically cascades to its related keys.
-          The relation is bidirectional — invalidating either side cascades to the other.
+          The relation is bidirectional - invalidating either side cascades to the other.
         </p>
-        <CodeBlock lang="typescript">{`// config.ts — single source of truth for relations
+        <CodeBlock lang="typescript">{`// config.ts - single source of truth for relations
 export const RELATED_KEYS = {
   "user-org":           ["org-members"],
   "org-members":        ["user-org", "org-ordering"],
@@ -87,7 +87,7 @@ export const RELATED_KEYS = {
         </h2>
         <p className="text-sm leading-7 text-neutral-500 dark:text-neutral-400 mb-4">
           The relation map is wrapped in a typed manager. TypeScript generics infer the correct
-          argument types for each key — you can&apos;t call <Code>cacheManager.get(&quot;org-members&quot;)</Code> without
+          argument types for each key - you can&apos;t call <Code>cacheManager.get(&quot;org-members&quot;)</Code> without
           passing an <Code>orgId</Code>. The compiler catches mismatches at build time.
         </p>
         <CodeBlock lang="typescript">{`const cacheManager = {
@@ -149,7 +149,7 @@ const members = await prisma.orgMembers.findMany({ where: { org_id: org.id } });
 await cacheManager.set("org-members", members, org.id);
 return json({ data: members });
 
-// POST /api/org/members/add — invalidating org-members also cascades
+// POST /api/org/members/add - invalidating org-members also cascades
 // to user-org and org-ordering automatically
 await cacheManager.del("org-members", org.id);`}</CodeBlock>
       </section>

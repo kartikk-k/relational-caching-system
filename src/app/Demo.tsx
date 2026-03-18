@@ -38,7 +38,7 @@ function timeAgo(ts: number) {
   return `${Math.round(s / 60)}m ago`;
 }
 
-// Plain pre for dynamic output (JSON) — no async needed
+// Plain pre for dynamic output (JSON) - no async needed
 function PlainCodeBlock({ children }: { children: string }) {
   return (
     <pre className="text-xs leading-relaxed bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-[8px] p-4 overflow-x-auto font-mono text-neutral-700 dark:text-neutral-300 my-4">
@@ -107,8 +107,8 @@ export default function Demo() {
       </h2>
       <p className="text-sm leading-7 text-neutral-500 dark:text-neutral-400 mb-6">
         The buttons below are wired to a real Next.js API route using an in-memory store (simulating Redis).
-        <span className="font-mono text-[11px] ml-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 px-1.5 py-0.5 rounded">GET</span> — first call hits the DB and populates the cache; subsequent calls are cache hits.{" "}
-        <span className="font-mono text-[11px] bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 px-1.5 py-0.5 rounded border border-red-200 dark:border-red-800">DEL</span> — invalidates the key and cascades to related keys.
+        <span className="font-mono text-[11px] ml-1 bg-neutral-100 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 px-1.5 py-0.5 rounded">GET</span> - first call hits the DB and populates the cache; subsequent calls are cache hits.{" "}
+        <span className="font-mono text-[11px] bg-red-50 dark:bg-red-950/40 text-red-600 dark:text-red-400 px-1.5 py-0.5 rounded border border-red-200 dark:border-red-800">DEL</span> - invalidates the key and cascades to related keys.
       </p>
 
       {/* Relation diagram */}
@@ -214,7 +214,7 @@ export default function Demo() {
 
         {log.length === 0 ? (
           <div className="text-xs text-neutral-400 py-8 text-center border border-dashed border-neutral-200 dark:border-neutral-800 rounded-[8px]">
-            No operations yet — try GET or DEL on any key above.
+            No operations yet - try GET or DEL on any key above.
           </div>
         ) : (
           <div className="space-y-1">
