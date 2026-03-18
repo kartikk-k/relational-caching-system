@@ -46,3 +46,22 @@ body {
 button {
   cursor: pointer;
 }
+
+/* ── Shiki dual-theme (light / dark) ───────────────────────────────────────── */
+/* shiki uses CSS variables --shiki-light / --shiki-dark on each span */
+/* Wire the right variable to color based on color scheme */
+
+.shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+@media (prefers-color-scheme: dark) {
+  .shiki span {
+    color: var(--shiki-dark) !important;
+    background-color: var(--shiki-dark-bg) !important;
+  }
+  .shiki {
+    background-color: var(--shiki-dark-bg) !important;
+  }
+}
