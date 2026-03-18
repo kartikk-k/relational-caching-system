@@ -1,5 +1,25 @@
+import type { Metadata } from "next";
 import BlogContent from "./BlogContent";
 import Demo from "./Demo";
+
+export const metadata: Metadata = {
+  title: "Relational Cache Invalidation",
+  description:
+    "A declarative relation map, typed cache manager, and automatic cascade invalidation to keep Redis consistent across related data.",
+  openGraph: {
+    title: "Relational Cache Invalidation",
+    description:
+      "Declarative · Typed · Cascade — keep Redis consistent across related data.",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Relational Cache Invalidation",
+    description:
+      "Declarative · Typed · Cascade — keep Redis consistent across related data.",
+    images: ["/opengraph-image"],
+  },
+};
 
 export default function Home() {
   return (

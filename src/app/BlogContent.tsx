@@ -1,3 +1,4 @@
+import Image from "next/image";
 import CodeBlock from "./CodeBlock";
 
 function Code({ children }: { children: string }) {
@@ -25,6 +26,18 @@ export default async function BlogContent() {
           a declarative relation map, typed cache manager, and automatic cascade invalidation.
         </p>
       </header>
+
+      {/* OG image preview */}
+      <div className="mb-12 rounded-[10px] overflow-hidden border border-neutral-200 dark:border-neutral-800">
+        <Image
+          src="/og.png"
+          alt="Relational Cache Invalidation — relation map preview"
+          width={1200}
+          height={630}
+          className="w-full h-auto"
+          unoptimized
+        />
+      </div>
 
       <hr className="border-neutral-200 dark:border-neutral-800 mb-12" />
 
